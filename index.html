@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAIN-VLA: Modeling the Abstraction of Intention and Environment</title>
+    <meta name="description" content="MAIN-VLA: A framework that explicitly Models the Abstraction of Intention and eNvironment for Visual-Language-Action">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1 class="title">
+                MAIN-VLA: <span class="highlight">M</span>odeling the <span class="highlight">A</span>bstraction of 
+                <span class="highlight">I</span>ntention and e<span class="highlight">N</span>vironment for Visual-Language-Action
+            </h1>
+            <p class="venue">Anonymous Submission</p>
+        </div>
+    </header>
+
+    <!-- Teaser Section -->
+    <section class="teaser">
+        <div class="container">
+            <div class="teaser-image">
+                <img src="images/framework.png" alt="MAIN-VLA Framework Overview">
+            </div>
+            <p class="teaser-caption">
+                <strong>Overview of MAIN-VLA.</strong> IA and ESA align instructions and visuals into sparse, actionable primitives during training. At inference, top-<em>K</em> token pruning filters redundancy for efficient, low-latency embodied behavior.
+            </p>
+        </div>
+    </section>
+
+    <!-- Abstract Section -->
+    <section class="abstract">
+        <div class="container">
+            <h2><i class="fas fa-align-left"></i> Abstract</h2>
+            <p>
+                Despite significant progress in Visual-Language-Action (VLA), in highly complex and dynamic environments that involve real-time unpredictable interactions (such as 3D open worlds and large-scale PvP games), existing approaches remain inefficient at extracting action-critical signals from redundant sensor streams. To tackle this, we introduce <strong>MAIN-VLA</strong>, a framework that explicitly <strong>M</strong>odels the <strong>A</strong>bstraction of <strong>I</strong>ntention and e<strong>N</strong>vironment to ground decision-making in deep semantic alignment rather than superficial pattern matching. Specifically, our <strong>Intention Abstraction (IA)</strong> extracts verbose linguistic instructions and their associated reasoning into compact, explicit semantic primitives, while the <strong>Environment Semantics Abstraction (ESA)</strong> projects overwhelming visual streams into a structured, topological affordance representation. Furthermore, aligning these two abstract modalities induces an emergent attention-concentration effect, enabling a parameter-free token-pruning strategy that filters out perceptual redundancy without degrading performance. Extensive experiments in open-world <strong>Minecraft</strong> and large-scale PvP environments (<strong>Game for Peace</strong> and <strong>Valorant</strong>) demonstrate that MAIN-VLA sets a new state-of-the-art, which achieves superior decision quality, stronger generalization, and cutting-edge inference efficiency.
+            </p>
+        </div>
+    </section>
+
+    <!-- Benchmark Section -->
+    <section class="results" id="benchmark">
+        <div class="container">
+            <h2><i class="fas fa-chart-bar"></i> Benchmark on Game for Peace</h2>
+            <p class="results-intro">
+                We establish a taxonomy of <strong>six atomic tasks</strong> that encapsulate the complete lifecycle 
+                of a battle royale match at an intermediate difficulty level (Gold and Silver tiers).
+            </p>
+            
+            <!-- Video Results -->
+            <div class="video-results">
+                <div class="video-grid-6">
+                    <div class="video-item">
+                        <video controls autoplay muted loop playsinline>
+                            <source src="videos/precision_parachuting.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-info">
+                            <h4>Precision Parachuting</h4>
+                            <p>Controlling descent trajectory to land within a minimal radius of a designated waypoint.</p>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <video controls autoplay muted loop playsinline>
+                            <source src="videos/resource_scavenging.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-info">
+                            <h4>Resource Scavenging</h4>
+                            <p>Exploring the environment to identify, pick up, and collect essential loot such as weapons and armor.</p>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <video controls autoplay muted loop playsinline>
+                            <source src="videos/combat_engagement.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-info">
+                            <h4>Combat Engagement</h4>
+                            <p>Detecting adversaries and managing recoil to inflict lethal damage in encounters.</p>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <video controls autoplay muted loop playsinline>
+                            <source src="videos/teammate_revival.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-info">
+                            <h4>Teammate Revival</h4>
+                            <p>Identifying and reviving knocked-down teammates to restore their combat status.</p>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <video controls autoplay muted loop playsinline>
+                            <source src="videos/vehicle_acquisition.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-info">
+                            <h4>Vehicle Acquisition</h4>
+                            <p>Searching for, locating, and boarding available vehicles to secure strategic mobility across the battlefield.</p>
+                        </div>
+                    </div>
+                    <div class="video-item">
+                        <video controls autoplay muted loop playsinline>
+                            <source src="videos/strategic_rotation.mp4" type="video/mp4">
+                        </video>
+                        <div class="video-info">
+                            <h4>Strategic Rotation</h4>
+                            <p>Navigating towards the shrinking safe zone while avoiding obstacles under strict time constraints.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Lazy loading for videos
+        document.addEventListener('DOMContentLoaded', function() {
+            const videos = document.querySelectorAll('video');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.play().catch(() => {});
+                    } else {
+                        entry.target.pause();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            videos.forEach(video => observer.observe(video));
+        });
+    </script>
+</body>
+</html>
